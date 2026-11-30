@@ -53,31 +53,43 @@ def parse_history(history):
     return format_context(lines[-3:])  # same 3 lines as in training
 
 
-def classify(message, history):
+def classify(message, history, use_ours):
     message = message.strip()
     if not message:
         return pd.DataFrame(), ""
     context = parse_history(history)
 
-    scores = {}
-    if tfidf is not None:
-        scores["TF-IDF + LR"] = tfidf.predict_proba([message])[0, 1]
+    # (group, model name, score or None if that model isn't trained yet)
+    results = []
     if toxicbert is not None:
         tb = toxicbert_scores([message], *toxicbert).iloc[0]
-        scores["toxic-bert (Rule A)"] = tb["toxic"]
-        scores["toxic-bert (Rule B)"] = max(tb["insult"], tb["threat"])
-    if distil_msg is not None:
-        scores["DistilBERT (message)"] = predict_scores(*distil_msg, [message], [""], False)[0]
-    if distil_ctx is not None:
-        scores["DistilBERT (context)"] = predict_scores(*distil_ctx, [message], [context], True)[0]
+        results.append(("current checker", "toxic-bert (Rule A)", tb["toxic"]))
+        results.append(("current checker", "toxic-bert (Rule B)", max(tb["insult"], tb["threat"])))
+    if tfidf is not None:
+        results.append(("baseline", "TF-IDF + LR", tfidf.predict_proba([message])[0, 1]))
+
+    # our hostility layer, only when the toggle is on
+    if use_ours:
+        msg_score = ctx_score = None
+        if distil_msg is not None:
+            msg_score = predict_scores(*distil_msg, [message], [""], False)[0]
+        if distil_ctx is not None:
+            ctx_score = predict_scores(*distil_ctx, [message], [context], True)[0]
+        results.append(("ours", "DistilBERT (message)", msg_score))
+        results.append(("ours", "DistilBERT (context)", ctx_score))
 
     rows = []
-    for name, score in scores.items():
-        rows.append({"model": name,
-                     "prediction": "HOSTILE" if score >= 0.5 else "not hostile",
-                     "score": round(float(score), 3)})
+    for group, name, score in results:
+        if score is None:
+            prediction, score = "not trained yet", None
+        else:
+            prediction = "HOSTILE" if score >= 0.5 else "not hostile"
+            score = round(float(score), 3)
+        rows.append({"group": group, "model": name, "prediction": prediction, "score": score})
     info = (f"Profanity in message: {'yes' if has_profanity(message) else 'no'}  \n"
-            f"Context given to the context model: {context or '(none)'}")
+            f"Hostility layer: {'ON' if use_ours else 'OFF (current checkers only)'}")
+    if use_ours:
+        info += f"  \nContext given to the context model: {context or '(none)'}"
     return pd.DataFrame(rows), info
 
 
@@ -99,13 +111,17 @@ with gr.Blocks(title="Beyond Profanity") as demo:
             message = gr.Textbox(label="Message")
             history = gr.Textbox(label="Chat history (optional, oldest first)", lines=4,
                                  placeholder="ally: mid 0/7\nenemy: ez")
+            use_ours = gr.Checkbox(label="Turn on our hostility layer (context-aware DistilBERT)",
+                                   value=False)
             button = gr.Button("Classify", variant="primary")
         with gr.Column():
             table = gr.Dataframe(label="Predictions (threshold 0.5)")
             info = gr.Markdown()
     gr.Examples(examples, inputs=[message, history])
-    button.click(classify, [message, history], [table, info])
-    message.submit(classify, [message, history], [table, info])
+    inputs = [message, history, use_ours]
+    button.click(classify, inputs, [table, info])
+    message.submit(classify, inputs, [table, info])
+    use_ours.change(classify, inputs, [table, info])  # re-run when the toggle is flipped
 
 if __name__ == "__main__":
     demo.launch(share="--share" in sys.argv)
