@@ -2,4 +2,4 @@ system,test_set,slice,n,precision,recall,f1
 TF-IDF + LR,conda_test,with profanity,394,0.92,0.745,0.824
 TF-IDF + LR,conda_test,no profanity,3409,0.955,0.604,0.74
 TF-IDF + LR,gold,with profanity,110,0.707,0.732,0.719
-TF-IDF + LR,gold,no profanity,179,0.759,0.564,0.647
+TF-IDF + LR,gold,no profanity,180,0.763,0.57,0.652
