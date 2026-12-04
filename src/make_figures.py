@@ -22,7 +22,9 @@ ACCENT = "#D9482B"
 GRAY = "#A7ADB5"
 DARK = "#1E2228"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 13,
-                     "axes.spines.top": False, "axes.spines.right": False})
+                     "axes.spines.top": False, "axes.spines.right": False,
+                     "figure.facecolor": "#F7F7F8", "axes.facecolor": "#F7F7F8",
+                     "savefig.facecolor": "#F7F7F8"})
 
 results = pd.read_csv(RESULTS_DIR / "results_table.csv")
 slices = pd.read_csv(RESULTS_DIR / "profanity_slices.csv")
@@ -41,33 +43,33 @@ def clean_axes(ax):
 
 # 1. precision / recall / F1 per model
 x = np.arange(len(systems))
-fig, ax = plt.subplots(figsize=(11, 4.6))
+fig, ax = plt.subplots(figsize=(8, 3.6))
 for i, (metric, color) in enumerate([("precision", "#C9CDD3"), ("recall", GRAY), ("f1", ACCENT)]):
     vals = gold[metric]
     bars = ax.bar(x + (i - 1) * 0.27, vals, 0.27, color=color, label=metric.capitalize() if metric != "f1" else "F1")
     for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", fontsize=11)
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", fontsize=12)
 ax.set_xticks(x)
 ax.set_xticklabels(short, fontsize=12)
-ax.set_ylim(0, 1.1)
+ax.set_ylim(0, 1.15)
 clean_axes(ax)
-ax.legend(frameon=False, ncol=3, loc="upper left")
+ax.legend(frameon=False, ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0))
 fig.tight_layout()
 fig.savefig(FIG_DIR / "fig_main_results.png", dpi=200)
 plt.close(fig)
 
 # 2. recall with vs without profanity
-fig, ax = plt.subplots(figsize=(11, 4.6))
+fig, ax = plt.subplots(figsize=(8, 3.6))
 for i, (sl, color) in enumerate([("with profanity", ACCENT), ("no profanity", GRAY)]):
     vals = [gold_slices[(gold_slices.system == s) & (gold_slices.slice == sl)]["recall"].iloc[0] for s in systems]
     bars = ax.bar(x + (i - 0.5) * 0.36, vals, 0.36, color=color, label=sl)
     for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", fontsize=11)
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", fontsize=12)
 ax.set_xticks(x)
 ax.set_xticklabels(short, fontsize=12)
-ax.set_ylim(0, 1.1)
+ax.set_ylim(0, 1.15)
 clean_axes(ax)
-ax.legend(frameon=False, ncol=2, loc="upper left")
+ax.legend(frameon=False, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0))
 fig.tight_layout()
 fig.savefig(FIG_DIR / "fig_profanity_recall.png", dpi=200)
 plt.close(fig)
@@ -75,11 +77,11 @@ plt.close(fig)
 # 3. share of harmless profanity that each model flags (lower is better)
 flagged = gold["fp_on_benign_profanity"].str.split("/", expand=True).astype(int)
 pct = flagged[0] / flagged[1] * 100
-fig, ax = plt.subplots(figsize=(11, 4.2))
+fig, ax = plt.subplots(figsize=(8, 3.4))
 colors = [ACCENT if v == pct.max() else GRAY for v in pct]
 bars = ax.bar(x, pct, 0.55, color=colors)
 for b, v, a, n in zip(bars, pct, flagged[0], flagged[1]):
-    ax.text(b.get_x() + b.get_width() / 2, v + 1.5, f"{v:.0f}%\n({a} of {n})", ha="center", fontsize=11)
+    ax.text(b.get_x() + b.get_width() / 2, v + 1.5, f"{v:.0f}%\n({a} of {n})", ha="center", fontsize=12)
 ax.set_xticks(x)
 ax.set_xticklabels(short, fontsize=12)
 ax.set_ylim(0, max(pct) * 1.35 + 5)
@@ -100,7 +102,7 @@ for ax, (_, r), name in zip(axes, gold.iterrows(), short):
     ax.set_xticklabels(["pred 0", "pred 1"], fontsize=10)
     ax.set_yticks([0, 1])
     ax.set_yticklabels(["true 0", "true 1"], fontsize=10)
-    ax.set_title(name, fontsize=11)
+    ax.set_title(name, fontsize=12)
     for s in ax.spines.values():
         s.set_visible(False)
 fig.tight_layout()
@@ -115,6 +117,6 @@ lines = text.count("\n") + 1
 fig = plt.figure(figsize=(11, 0.2 * lines + 0.3))
 fig.patch.set_facecolor("#22262E")
 fig.text(0.02, 0.98, text, family="DejaVu Sans Mono", fontsize=10.5, color="#E6E6E6", va="top")
-fig.savefig(FIG_DIR / "fig_results_printout.png", dpi=200, facecolor=fig.get_facecolor())
+fig.savefig(FIG_DIR / "fig_results_printout.png", dpi=200, facecolor="#22262E", bbox_inches="tight", pad_inches=0.15)
 plt.close(fig)
 print("figures saved to", FIG_DIR)
