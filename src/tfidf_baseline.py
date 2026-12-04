@@ -31,7 +31,8 @@ model = make_pipeline(
     LogisticRegression(max_iter=2000),
 )
 model.fit(train["text"], train["label"])
-print("dev:", hostile_metrics(dev["label"], model.predict(dev["text"])))
+m = hostile_metrics(dev["label"], model.predict(dev["text"]))
+print(f"dev: precision {m['precision']}  recall {m['recall']}  f1 {m['f1']}")
 
 # save test predictions and the model
 scores = model.predict_proba(test["text"])[:, 1]

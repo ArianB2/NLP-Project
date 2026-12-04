@@ -14,7 +14,7 @@
 import numpy as np
 import pandas as pd
 
-from common import (CONTEXT_LINES, PROCESSED_CSV, RAW_DIR, clean_text,
+from common import (CONTEXT_LINES, PROCESSED_CSV, RAW_DIR, ROOT, clean_text,
                     format_context, has_profanity, role_of)
 
 # load all three files
@@ -71,7 +71,7 @@ cols = ["id", "match_id", "conversation_id", "chat_time", "player_slot", "text",
         "split", "source_file"]
 PROCESSED_CSV.parent.mkdir(parents=True, exist_ok=True)
 df[cols].to_csv(PROCESSED_CSV, index=False)
-print("saved", len(df), "rows to", PROCESSED_CSV)
+print("saved", len(df), "rows to", PROCESSED_CSV.relative_to(ROOT))
 
 # summary for the paper
 used = df[df["split"] != "context_only"]

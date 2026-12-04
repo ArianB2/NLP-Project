@@ -11,11 +11,3 @@ toxic-bert (Rule B),conda_test,with profanity,394,0.945,0.61,0.741
 toxic-bert (Rule B),conda_test,no profanity,3409,0.684,0.146,0.24
 toxic-bert (Rule B),gold,with profanity,110,0.789,0.536,0.638
 toxic-bert (Rule B),gold,no profanity,180,0.818,0.114,0.2
-DistilBERT (message),conda_test,with profanity,394,0.909,0.965,0.936
-DistilBERT (message),conda_test,no profanity,3409,0.861,0.757,0.806
-DistilBERT (message),gold,with profanity,110,0.675,0.964,0.794
-DistilBERT (message),gold,no profanity,180,0.74,0.684,0.711
-DistilBERT (context),conda_test,with profanity,394,0.91,0.952,0.931
-DistilBERT (context),conda_test,no profanity,3409,0.886,0.676,0.767
-DistilBERT (context),gold,with profanity,110,0.662,0.911,0.767
-DistilBERT (context),gold,no profanity,180,0.742,0.62,0.676
