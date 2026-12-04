@@ -1,3 +1,7 @@
 system,test_set,n,precision,recall,f1,accuracy,tp,fp,fn,tn,fp_on_benign_profanity
 TF-IDF + LR,conda_test,3803,0.939,0.661,0.776,0.923,509,33,261,3000,20/84
 TF-IDF + LR,gold,290,0.735,0.637,0.683,0.724,86,31,49,124,17/54
+toxic-bert (Rule A),conda_test,3803,0.694,0.573,0.628,0.862,441,194,329,2839,77/84
+toxic-bert (Rule A),gold,290,0.578,0.578,0.578,0.607,78,57,57,98,51/54
+toxic-bert (Rule B),conda_test,3803,0.859,0.332,0.479,0.854,256,42,514,2991,11/84
+toxic-bert (Rule B),gold,290,0.796,0.289,0.424,0.634,39,10,96,145,8/54

@@ -10,13 +10,16 @@
 #
 # Run: python src/toxicbert_baseline.py
 
+import os
+
 import pandas as pd
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from common import PRED_DIR, RESULTS_DIR, load_processed
 
-MODEL_NAME = "unitary/toxic-bert"
+# set TOXICBERT_MODEL to a local folder if Hugging Face can't be reached
+MODEL_NAME = os.environ.get("TOXICBERT_MODEL", "unitary/toxic-bert")
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
 
