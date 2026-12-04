@@ -23,8 +23,8 @@ GRAY = "#A7ADB5"
 DARK = "#1E2228"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 13,
                      "axes.spines.top": False, "axes.spines.right": False,
-                     "figure.facecolor": "#F7F7F8", "axes.facecolor": "#F7F7F8",
-                     "savefig.facecolor": "#F7F7F8"})
+                     "figure.facecolor": "#FFFFFF", "axes.facecolor": "#FFFFFF",
+                     "savefig.facecolor": "#FFFFFF"})
 
 results = pd.read_csv(RESULTS_DIR / "results_table.csv")
 slices = pd.read_csv(RESULTS_DIR / "profanity_slices.csv")
