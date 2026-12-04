@@ -1,0 +1,128 @@
+hero,key,roles,aliases,ambiguous
+Abaddon,abaddon,Support Carry Durable,aba|abaddon|abadon|abba|abbadon,
+Alchemist,alchemist,Carry Support Durable Disabler Initiator Nuker,alc|alce|alch|alche|alchemist|alchi,
+Ancient Apparition,ancient_apparition,Support Disabler Nuker,aa|aaa|ancient apparition|apparition,aa|aaa
+Anti-Mage,antimage,Carry Escape Nuker,am|anti-mage|antimage|magina,
+Arc Warden,arc_warden,Carry Escape Nuker,arc|arc warden|zet,arc|zet
+Axe,axe,Initiator Durable Disabler Carry,axe,axe
+Bane,bane,Support Disabler Nuker Durable,bane,
+Batrider,batrider,Initiator Disabler Escape,bat|batrider,bat
+Beastmaster,beastmaster,Initiator Disabler Durable Nuker,beast|beastmaster|bm,beast|bm
+Bloodseeker,bloodseeker,Carry Disabler Nuker Initiator,blood|bloodseeker|bs|seeker,blood|bs
+Bounty Hunter,bounty_hunter,Escape Nuker,bh|bounty|bounty hunter|gondar,
+Brewmaster,brewmaster,Carry Initiator Durable Disabler Nuker,brew|brewmaster|panda,
+Bristleback,bristleback,Carry Durable Initiator Nuker,bb|bristle|bristleback,
+Broodmother,broodmother,Carry Pusher Escape Nuker,brood|broodmother|mother|spider,mother
+Centaur Warrunner,centaur,Durable Initiator Disabler Nuker Escape,cent|centaur|centaur warrunner,
+Chaos Knight,chaos_knight,Carry Disabler Durable Pusher Initiator,chaos|chaos knight|ck,
+Chen,chen,Support Pusher,chen,
+Clinkz,clinkz,Carry Escape Pusher,clinks|clinkz,
+Clockwerk,rattletrap,Initiator Disabler Durable Nuker,clock|clockwerk|cw,
+Crystal Maiden,crystal_maiden,Support Disabler Nuker,cm|crystal|crystal maiden|maiden|rylai,
+Dark Seer,dark_seer,Initiator Escape Disabler,dark seer|ds|seer,ds|seer
+Dark Willow,dark_willow,Support Nuker Disabler Escape,dark willow|dw|willow,
+Dawnbreaker,dawnbreaker,Carry Durable,dawn|dawnbreaker|db,dawn|db
+Dazzle,dazzle,Support Nuker Disabler,dazle|dazzle,
+Death Prophet,death_prophet,Carry Pusher Nuker Disabler,death prophet|deaths|dp|prophetess,
+Disruptor,disruptor,Support Disabler Nuker Initiator,disr|disruptor,
+Doom,doom_bringer,Carry Disabler Initiator Durable Nuker,doom,doom
+Dragon Knight,dragon_knight,Carry Pusher Durable Disabler Initiator Nuker,dk|dragon|dragon knight,
+Drow Ranger,drow_ranger,Carry Disabler Pusher,drow|drow ranger|traxex,
+Earth Spirit,earth_spirit,Nuker Escape Disabler Initiator Durable,earth|earth spirit|kaolin,earth
+Earthshaker,earthshaker,Support Initiator Disabler Nuker,earthshaker|es|shaker,es
+Elder Titan,elder_titan,Initiator Disabler Nuker Durable,elder|elder titan|et|titan,elder|et|titan
+Ember Spirit,ember_spirit,Carry Escape Nuker Disabler Initiator,ember|ember spirit|xin,
+Enchantress,enchantress,Support Pusher Durable Disabler,ench|encha|enchantress,
+Enigma,enigma,Disabler Initiator Pusher,enigma|nigma,
+Faceless Void,faceless_void,Carry Initiator Disabler Escape Durable,faceless|faceless void|fv|void,void
+Grimstroke,grimstroke,Support Nuker Disabler Escape,grim|grimstroke,
+Gyrocopter,gyrocopter,Carry Nuker Disabler,gyro|gyrocopter,
+Hoodwink,hoodwink,Support Nuker Escape Disabler,hoodwink|squirrel,
+Huskar,huskar,Carry Durable Initiator,husk|huska|huskar,
+Invoker,invoker,Carry Nuker Disabler Escape Pusher,invo|invoekr|invok|invoker|kael|voker,
+Io,wisp,Support Escape Nuker,io|wisp,io
+Jakiro,jakiro,Support Nuker Pusher Disabler,jak|jakiro|thd,jak
+Juggernaut,juggernaut,Carry Pusher Escape,jug|jugg|jugger|juggernaut|yurnero,
+Keeper of the Light,keeper_of_the_light,Support Nuker Disabler,ezalor|keeper|keeper of the light|kotl,
+Kez,kez,Carry Escape Disabler,kez,
+Kunkka,kunkka,Carry Support Disabler Initiator Durable Nuker,admiral|kunka|kunkka,
+Largo,largo,Durable Disabler Support,largo,
+Legion Commander,legion_commander,Carry Disabler Initiator Durable Nuker,lc|legio|legion|legion commander|tresdin,
+Leshrac,leshrac,Carry Support Nuker Pusher Disabler,lesh|leshrac,
+Lich,lich,Support Nuker,lich,lich
+Lifestealer,life_stealer,Carry Durable Escape Disabler,lifestealer|ls|naix,ls
+Lina,lina,Support Carry Nuker Disabler,lina,
+Lion,lion,Support Disabler Nuker Initiator,lion,
+Lone Druid,lone_druid,Carry Pusher Durable,druid|ld|lone druid|syllabear,
+Luna,luna,Carry Nuker Pusher,luna,
+Lycan,lycan,Carry Pusher Durable Escape,lycan,
+Magnus,magnataur,Initiator Disabler Nuker Escape,mag|magnataur|magnus,mag
+Marci,marci,Support Carry Initiator Disabler Escape,marci,
+Mars,mars,Carry Initiator Disabler Durable,mars,
+Medusa,medusa,Carry Disabler Durable,dusa|medusa,
+Meepo,meepo,Carry Escape Nuker Disabler Initiator Pusher,meepo,
+Mirana,mirana,Carry Support Escape Nuker Disabler,mira|miran|mirana|potm,mira
+Monkey King,monkey_king,Carry Escape Disabler Initiator,mk|monkey|monkey king,mk
+Morphling,morphling,Carry Escape Durable Nuker Disabler,morph|morphling,
+Muerta,muerta,Carry Nuker Disabler,muerta,
+Naga Siren,naga_siren,Carry Support Pusher Disabler Initiator Escape,naga|naga siren|siren,
+Nature's Prophet,furion,Carry Pusher Escape Nuker,furion|nature's prophet|np|prophet,np|prophet
+Necrophos,necrolyte,Carry Nuker Durable Disabler,necro|necrophos,
+Night Stalker,night_stalker,Carry Initiator Durable Disabler Nuker,balanar|night stalker|ns|stalker,
+Nyx Assassin,nyx_assassin,Disabler Nuker Initiator Escape,nyx|nyx assassin,
+Ogre Magi,ogre_magi,Support Nuker Disabler Durable Initiator,ogre|ogre magi|om,om
+Omniknight,omniknight,Support Durable Nuker,omni|omniknight,
+Oracle,oracle,Support Nuker Disabler Escape,oracle,
+Outworld Devourer,obsidian_destroyer,Carry Nuker Disabler,harbinger|od|outworld devourer,
+Pangolier,pangolier,Carry Nuker Disabler Durable Escape Initiator,pango|pangolier,
+Phantom Assassin,phantom_assassin,Carry Escape,mortred|pa|phantom|phantom assassin,phantom
+Phantom Lancer,phantom_lancer,Carry Escape Pusher Nuker,lancer|phantom lancer|pl,lancer
+Phoenix,phoenix,Support Nuker Initiator Escape Disabler,phenix|phoenix,
+Primal Beast,primal_beast,Initiator Durable Disabler,pb|primal|primal beast,pb
+Puck,puck,Initiator Disabler Escape Nuker,puck,
+Pudge,pudge,Disabler Initiator Durable Nuker,butcher|pudg|pudga|pudge|pugde,
+Pugna,pugna,Nuker Pusher,pugna,
+Queen of Pain,queenofpain,Carry Nuker Escape,akasha|qop|queen|queen of pain,queen
+Razor,razor,Carry Durable Nuker Pusher,razor,
+Riki,riki,Carry Escape Disabler,riki|riky,
+Ring Master,ringmaster,Support Nuker Escape Disabler,ring master|ringmaster,
+Rubick,rubick,Support Disabler Nuker,rubic|rubick,
+Sand King,sand_king,Initiator Disabler Support Nuker Escape,crixalis|sand king|sandking|sk,
+Shadow Demon,shadow_demon,Support Disabler Initiator Nuker,sd|shadow demon,sd
+Shadow Fiend,nevermore,Carry Nuker,nevermore|sf|shadow fiend,
+Shadow Shaman,shadow_shaman,Support Pusher Disabler Nuker Initiator,rhasta|shadow shaman|shaman|ss,ss
+Silencer,silencer,Carry Support Disabler Initiator Nuker,silen|silencer,
+Skywrath Mage,skywrath_mage,Support Nuker Disabler,sky|skywrath|skywrath mage,sky
+Slardar,slardar,Carry Durable Initiator Disabler Escape,sladar|slar|slardar,
+Slark,slark,Carry Escape Disabler Nuker,slark,
+Snapfire,snapfire,Support Nuker Disabler Escape,snap|snapfire,snap
+Sniper,sniper,Carry Nuker,kardel|snipe|sniper,
+Spectre,spectre,Carry Durable Escape,spec|spectre,spec
+Spirit Breaker,spirit_breaker,Carry Initiator Disabler Durable Escape,bara|barathrum|sb|spirit breaker,sb
+Storm Spirit,storm_spirit,Carry Escape Nuker Initiator Disabler,raijin|storm|storm spirit,storm
+Sven,sven,Carry Disabler Initiator Durable Nuker,sven,
+Techies,techies,Nuker Disabler,techies|techis,
+Templar Assassin,templar_assassin,Carry Escape,lanaya|ta|templar|templar assassin,
+Terrorblade,terrorblade,Carry Pusher Nuker,tb|terror|terrorblade,terror
+Tidehunter,tidehunter,Initiator Durable Disabler Nuker Carry,tide|tidehunter,
+Timbersaw,shredder,Nuker Durable Escape,rizzrack|timber|timbersaw,
+Tinker,tinker,Carry Nuker Pusher,boush|tinker,
+Tiny,tiny,Carry Nuker Pusher Initiator Durable Disabler,tiny,tiny
+Treant Protector,treant,Support Initiator Durable Disabler Escape,treant|treant protector,
+Troll Warlord,troll_warlord,Carry Pusher Disabler Durable,troll|troll warlord|trolls,
+Tusk,tusk,Initiator Disabler Nuker,tusk|tuskar,
+Underlord,abyssal_underlord,Support Nuker Disabler Durable Escape,pit|pitlord|ul|underlord,pit|ul
+Undying,undying,Support Durable Disabler Nuker,dirge|undying,
+Ursa,ursa,Carry Durable Disabler,ursa,
+Vengeful Spirit,vengefulspirit,Support Initiator Disabler Nuker Escape,venge|vengeful|vengeful spirit,
+Venomancer,venomancer,Support Nuker Initiator Pusher Disabler,veno|venomancer,
+Viper,viper,Carry Durable Initiator Disabler,viper,
+Visage,visage,Support Nuker Durable Disabler Pusher,visage,
+Void Spirit,void_spirit,Carry Escape Nuker Disabler,void spirit|voidspirit,
+Warlock,warlock,Support Initiator Disabler,warlock|wl,wl
+Weaver,weaver,Carry Escape,weaver,
+Windranger,windrunner,Carry Support Disabler Escape Nuker,wind|windranger|windrunner|wr,wind
+Winter Wyvern,winter_wyvern,Support Disabler Nuker,winter|winter wyvern|ww|wyvern,winter
+Witch Doctor,witch_doctor,Support Nuker Disabler,wd|witch|witch doctor,witch
+Wraith King,skeleton_king,Carry Support Durable Disabler Initiator,skeleton|wk|wraith|wraith king,
+Zeus,zuus,Nuker Carry,zeus|zuus,
