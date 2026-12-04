@@ -1,0 +1,130 @@
+term,category,target_hint,hostility_hint,meaning
+mid,role,player,neutral,mid laner (position 2); also the player in that role
+carry,role,player,neutral,position 1 core; also the player
+pos 1,role,player,neutral,position 1 (carry)
+pos 2,role,player,neutral,position 2 (mid)
+pos 3,role,player,neutral,position 3 (offlane)
+pos 4,role,player,neutral,position 4 (soft support)
+pos 5,role,player,neutral,position 5 (hard support)
+offlane,role,player,neutral,position 3 lane; also the player
+offlaner,role,player,neutral,position 3 player
+support,role,player,neutral,position 4 or 5 player
+sup,role,player,neutral,support player
+supp,role,player,neutral,support player
+supports,role,player,neutral,the support players
+core,role,player,neutral,positions 1-3
+cores,role,player,neutral,the core players
+team,group,player,neutral,the speaker's team
+guys,group,player,neutral,addressing teammates
+bro,address,player,neutral,addressing a person (spoken)
+dude,address,player,neutral,addressing a person (spoken)
+man,address,player,neutral,addressing a person (spoken)
+buddy,address,player,neutral,addressing a person; often sarcastic
+my bad,self_talk,self,friendly,apology for own mistake
+mb,self_talk,self,friendly,my bad
+i suck,self_talk,self,neutral,self-criticism
+im so bad,self_talk,self,neutral,self-criticism
+lag,environment,game,neutral,network delay
+lagging,environment,game,neutral,network delay
+ping,environment,game,neutral,network latency
+server,environment,game,neutral,game server
+servers,environment,game,neutral,game servers
+valve,environment,game,neutral,the developer of Dota 2
+volvo,environment,game,neutral,joke spelling of Valve
+gaben,environment,game,neutral,Valve's founder; stands for Valve
+matchmaking,environment,game,neutral,the system that makes matches
+mm,environment,game,neutral,matchmaking
+patch,environment,game,neutral,game update
+bug,environment,game,neutral,software bug
+bugged,environment,game,neutral,broken by a bug
+dota,environment,game,neutral,the game itself
+this game,environment,game,neutral,the game itself (not a player)
+creep,environment,game,neutral,AI lane unit
+creeps,environment,game,neutral,AI lane units
+neutrals,environment,game,neutral,AI jungle units
+neutral,environment,game,neutral,AI jungle unit or neutral item
+camp,environment,game,neutral,jungle camp
+tree,environment,game,neutral,map tree (blocks movement and vision)
+trees,environment,game,neutral,map trees
+tower,environment,game,neutral,defensive building
+towers,environment,game,neutral,defensive buildings
+t1,environment,game,neutral,tier 1 tower
+t2,environment,game,neutral,tier 2 tower
+t3,environment,game,neutral,tier 3 tower
+rax,environment,game,neutral,barracks
+ancient,environment,game,neutral,main building; destroying it wins
+throne,environment,game,neutral,the ancient
+rosh,environment,game,neutral,Roshan (boss creep)
+roshan,environment,game,neutral,boss creep that drops the Aegis
+tormentor,environment,game,neutral,neutral objective that drops a shard
+courier,environment,game,neutral,item delivery unit
+fountain,environment,game,neutral,team base healing area
+shrine,environment,game,neutral,healing building
+rune,environment,game,neutral,power-up on the map
+runes,environment,game,neutral,power-ups on the map
+bounty rune,environment,game,neutral,gold rune
+high ground,environment,game,neutral,base area on a cliff
+hg,environment,game,neutral,high ground
+fog,environment,game,neutral,fog of war
+gg,slang,none,friendly,good game; also said early to mean the game is lost
+wp,slang,player,friendly,well played
+ggwp,slang,player,friendly,good game well played
+gj,slang,player,friendly,good job
+glhf,slang,player,friendly,good luck have fun
+gl,slang,player,friendly,good luck
+hf,slang,player,friendly,have fun
+ty,slang,player,friendly,thank you
+np,slang,player,friendly,no problem (also Nature's Prophet)
+commend,slang,player,friendly,positive in-game report
+ez,slang,player,hostile_signal,easy; taunt aimed at the other team
+gg ez,slang,player,hostile_signal,taunt after winning
+noob,insult,player,hostile_signal,insult: bad player
+nub,insult,player,hostile_signal,noob
+noobs,insult,player,hostile_signal,insult aimed at a group
+trash,insult,player,hostile_signal,insult when said of a player
+garbage,insult,player,hostile_signal,insult when said of a player
+uninstall,insult,player,hostile_signal,telling someone to quit the game
+report,slang,player,hostile_signal,in-game report; hostile when paired with an insult
+feed,slang,player,hostile_signal,dying repeatedly; blame when said of a player
+feeder,insult,player,hostile_signal,player who keeps dying
+feeding,slang,player,hostile_signal,dying repeatedly
+int,slang,player,hostile_signal,intentionally feeding
+inting,slang,player,hostile_signal,intentionally feeding
+griefer,insult,player,hostile_signal,player ruining the game on purpose
+thrower,insult,player,hostile_signal,player who loses a winning game
+throw,slang,player,neutral,lose a winning position
+ks,slang,player,hostile_signal,kill steal (complaint)
+smurf,slang,player,neutral,high-skill player on a low account
+booster,insult,player,hostile_signal,accused of paying for rank
+account buyer,insult,player,hostile_signal,accused of buying the account
+low prio,slang,player,hostile_signal,low priority queue (punishment)
+behavior score,slang,player,neutral,conduct rating
+322,slang,player,hostile_signal,meme accusing someone of throwing for bets
+ff,slang,none,neutral,forfeit (Dota has none; means "give up")
+afk,slang,player,neutral,away from keyboard
+mmr,slang,none,neutral,matchmaking rating
+tilted,slang,none,neutral,frustrated and playing worse
+rat,slang,none,neutral,split-push strategy
+ratting,slang,none,neutral,split-pushing
+gank,slang,none,neutral,surprise attack on an enemy
+stack,slang,none,neutral,pull neutral camps to stack them
+pull,slang,none,neutral,pull creeps to the neutral camp
+push,slang,none,neutral,attack towers
+def,slang,none,neutral,defend
+farm,slang,none,neutral,kill creeps for gold
+b,slang,none,neutral,back / retreat
+ss,slang,none,neutral,enemy missing from lane
+miss,slang,none,neutral,enemy missing from lane
+ult,slang,none,neutral,ultimate ability
+ulti,slang,none,neutral,ultimate ability
+stun,slang,none,neutral,stun ability
+cd,slang,none,neutral,cooldown
+bb,slang,none,neutral,buyback (also Bristleback)
+tp,slang,none,neutral,teleport scroll
+smoke,slang,none,neutral,Smoke of Deceit (group invisibility)
+wards,slang,none,neutral,vision items
+deward,slang,none,neutral,destroy enemy wards
+dota2,environment,game,neutral,the game itself
+league,environment,game,neutral,the game League of Legends (comparison/joke)
+crit,slang,none,neutral,critical hit
+shackle,slang,none,neutral,Shadow Shaman shackles (ability)
