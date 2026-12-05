@@ -29,6 +29,7 @@ Models 1, 3 and 4 are trained on CONDA's labels (E and I = 1, A and O = 0). Our 
 | `src/toxicbert_baseline.py` | model 2 |
 | `src/train_distilbert.py` | models 3 and 4 (`--context`) |
 | `src/evaluate.py` | results tables, charts, confusion matrices, error examples |
+| `src/compare_context.py` | where context fixed or caused mistakes (RQ2) |
 | `src/make_figures.py` | plots for the slides and paper |
 | `tests/test_data.py` | sanity checks on the data |
 | `app.py` | Gradio demo |

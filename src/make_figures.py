@@ -120,3 +120,23 @@ fig.text(0.02, 0.98, text, family="DejaVu Sans Mono", fontsize=10.5, color="#E6E
 fig.savefig(FIG_DIR / "fig_results_printout.png", dpi=200, facecolor="#22262E", bbox_inches="tight", pad_inches=0.15)
 plt.close(fig)
 print("figures saved to", FIG_DIR)
+
+# 6. RQ2: DistilBERT with vs without context
+pair = gold[gold["system"].str.startswith("DistilBERT")]
+if len(pair) == 2:
+    metrics = ["precision", "recall", "f1"]
+    xm = np.arange(len(metrics))
+    fig, ax = plt.subplots(figsize=(6, 3.6))
+    for i, (_, r) in enumerate(pair.iterrows()):
+        vals = [r[m] for m in metrics]
+        bars = ax.bar(xm + (i - 0.5) * 0.36, vals, 0.36, color=[GRAY, ACCENT][i], label=r["system"])
+        for b, v in zip(bars, vals):
+            ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", fontsize=12)
+    ax.set_xticks(xm)
+    ax.set_xticklabels(["Precision", "Recall", "F1"], fontsize=12)
+    ax.set_ylim(0, 1.15)
+    clean_axes(ax)
+    ax.legend(frameon=False, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=11)
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig_context.png", dpi=200)
+    plt.close(fig)
