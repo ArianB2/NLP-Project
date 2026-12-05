@@ -19,3 +19,19 @@ DistilBERT (context),conda_test,with profanity,394,0.91,0.952,0.931
 DistilBERT (context),conda_test,no profanity,3409,0.886,0.676,0.767
 DistilBERT (context),gold,with profanity,110,0.662,0.911,0.767
 DistilBERT (context),gold,no profanity,180,0.742,0.62,0.676
+Target-aware (ours),conda_test,with profanity,394,0.903,0.868,0.885
+Target-aware (ours),conda_test,no profanity,3409,0.795,0.809,0.802
+Target-aware (ours),gold,with profanity,110,0.75,0.964,0.844
+Target-aware (ours),gold,no profanity,180,0.743,0.696,0.719
+Target-aware LR (ours),conda_test,with profanity,394,0.916,0.848,0.881
+Target-aware LR (ours),conda_test,no profanity,3409,0.833,0.739,0.783
+Target-aware LR (ours),gold,with profanity,110,0.791,0.946,0.862
+Target-aware LR (ours),gold,no profanity,180,0.771,0.684,0.725
+Ablation: target only,conda_test,with profanity,394,0.921,0.865,0.892
+Ablation: target only,conda_test,no profanity,3409,0.861,0.757,0.806
+Ablation: target only,gold,with profanity,110,0.791,0.946,0.862
+Ablation: target only,gold,no profanity,180,0.74,0.684,0.711
+Ablation: insults only,conda_test,with profanity,394,0.879,0.984,0.928
+Ablation: insults only,conda_test,no profanity,3409,0.841,0.783,0.811
+Ablation: insults only,gold,with profanity,110,0.611,0.982,0.753
+Ablation: insults only,gold,no profanity,180,0.74,0.684,0.711

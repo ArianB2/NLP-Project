@@ -28,6 +28,12 @@ SYSTEMS = {
     "toxicbert_B": "toxic-bert (Rule B)",
     "distilbert_msg": "DistilBERT (message)",
     "distilbert_ctx": "DistilBERT (context)",
+    # ours (src/target_aware.py): DistilBERT (message) + target + insult words
+    "target_aware": "Target-aware (ours)",
+    "target_aware_lr": "Target-aware LR (ours)",
+    # ablations: one part at a time
+    "target_aware_target": "Ablation: target only",
+    "target_aware_insults": "Ablation: insults only",
 }
 
 df = load_processed()

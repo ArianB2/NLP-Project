@@ -6,5 +6,10 @@ __pycache__/
 ._*
 # Pipeline outputs that can be rebuilt
 models/
+# model downloads (GitHub rejects files over 100 MB)
+*.zip
+*.safetensors
 data/processed/
 .DS_Store
+
+distilbert_models.zip

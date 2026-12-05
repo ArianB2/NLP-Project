@@ -2,6 +2,33 @@
 
 Arian Berisha and Wadood Abdul, CSCI 49362 (NLP), Hunter College, Fall 2026
 
+## Before you use the model you must do the following
+
+The trained models are too big for GitHub (over 100 MB), so `models/` is not in the repo. Every machine has to get them once:
+
+1. **Set up Python and the data.**
+   ```bash
+   python -m venv env && env/bin/pip install -r requirements-pipeline.txt
+   env/bin/python src/prepare_data.py
+   ```
+   `data/processed/` is not in the repo either; this step rebuilds it from `data/raw/`.
+2. **Get the two DistilBERT models from Colab.** Open `notebooks/run_pipeline_colab.ipynb` in Colab, pick **Runtime > Change runtime type > T4 GPU**, then **Runtime > Run all** (about 15 minutes). The cell **"6. Save the trained models to Google Drive"** asks for Drive access and saves `distilbert_models.zip` to your Drive. (Or ask Wadood to share his copy; the training is repeatable and gives the same models.)
+3. **Unzip it in the repo root**, so you get `models/distilbert_msg/` and `models/distilbert_ctx/`. Delete the zip afterwards and never commit it.
+   ```bash
+   unzip distilbert_models.zip && rm distilbert_models.zip
+   ```
+4. **Train the BART target model** (who a message is aimed at). About 25 minutes on an M-series Mac, saves to `models/bart_targets/`:
+   ```bash
+   env/bin/python Bart-mnli/train_bart.py
+   ```
+   On different hardware the scores can differ slightly. The numbers in `results/` are the official ones.
+5. **Check that it works:**
+   ```bash
+   env/bin/python src/target_aware.py && env/bin/python src/evaluate.py
+   ```
+
+`src/evaluate.py` and `src/make_figures.py` also run without any models: they read the saved predictions in `results/predictions/`. You only need the models to retrain, re-score, or run the demo (`app.py`).
+
 **Question:** Do toxicity classifiers rely on profanity more than on hostile intent in game chat, and does chat context help detect hostility aimed at other players?
 
 **Task:** given a chat message, predict 1 if it's hostile toward a player, 0 if not. Swearing at the game, at Valve, at yourself, or friendly banter is 0.

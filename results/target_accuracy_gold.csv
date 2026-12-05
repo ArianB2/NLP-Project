@@ -1,0 +1,4 @@
+finder,gold_accuracy,n
+rules,0.689,286
+bart,0.706,286
+hybrid,0.713,286

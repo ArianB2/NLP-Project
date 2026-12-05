@@ -9,3 +9,11 @@ DistilBERT (message),conda_test,3803,0.883,0.84,0.861,0.945,647,86,123,2947,30/8
 DistilBERT (message),gold,290,0.706,0.8,0.75,0.752,108,45,27,110,26/54
 DistilBERT (context),conda_test,3803,0.898,0.787,0.839,0.939,606,69,164,2964,29/84
 DistilBERT (context),gold,290,0.699,0.741,0.719,0.731,100,43,35,112,26/54
+Target-aware (ours),conda_test,3803,0.837,0.832,0.835,0.933,641,125,129,2908,29/84
+Target-aware (ours),gold,290,0.747,0.807,0.776,0.783,109,37,26,118,18/54
+Target-aware LR (ours),conda_test,3803,0.868,0.783,0.823,0.932,603,92,167,2941,24/84
+Target-aware LR (ours),gold,290,0.781,0.793,0.787,0.8,107,30,28,125,14/54
+Ablation: target only,conda_test,3803,0.886,0.8,0.841,0.939,616,79,154,2954,23/84
+Ablation: target only,gold,290,0.764,0.793,0.778,0.79,107,33,28,122,14/54
+Ablation: insults only,conda_test,3803,0.858,0.864,0.861,0.943,665,110,105,2923,42/84
+Ablation: insults only,gold,290,0.669,0.807,0.732,0.724,109,54,26,101,35/54

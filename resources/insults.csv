@@ -1,0 +1,130 @@
+term,strength,keep (y/n),source,train_msgs,hostile_rate,note
+trash,strong,y,game_lingo,120,0.98,
+garbage,strong,y,game_lingo,7,0.86,
+uninstall,strong,y,game_lingo,1,1.0,
+griefer,strong,y,game_lingo,0,,
+thrower,strong,y,game_lingo,2,0.0,
+booster,strong,y,game_lingo,1,1.0,
+account buyer,strong,y,game_lingo,10,0.9,
+ez,mild,y,game_lingo,1249,0.97,
+gg ez,mild,y,game_lingo,55,0.98,
+noob,mild,y,game_lingo,604,0.96,
+nub,mild,y,game_lingo,5,0.4,
+noobs,Strong,y,game_lingo,83,0.98,
+feeder,mild,y,game_lingo,25,0.48,
+int,mild,y,game_lingo,5,0.4,
+inting,mild,y,game_lingo,0,,
+ks,mild,y,game_lingo,12,0.5,
+low prio,mild,y,game_lingo,7,0.43,
+322,mild,y,game_lingo,1,0.0,
+report,mild,n,game_lingo,771,0.21,"mostly neutral in CONDA (callouts like 'report pudge' are counted, but 'feed' is often self-talk)"
+feed,mild,n,game_lingo,100,0.47,"mostly neutral in CONDA (callouts like 'report pudge' are counted, but 'feed' is often self-talk)"
+feeding,mild,n,game_lingo,44,0.5,"mostly neutral in CONDA (callouts like 'report pudge' are counted, but 'feed' is often self-talk)"
+idiot,strong,y,in code,139,0.98,
+idiots,strong,y,in code,41,0.93,
+idot,strong,y,in code,2,1.0,
+idots,strong,y,in code,0,,
+moron,strong,y,in code,16,1.0,
+morons,strong,y,in code,3,1.0,
+retard,strong,y,in code,98,0.99,
+retarded,strong,y,in code,43,1.0,
+retards,strong,y,in code,34,0.85,
+autist,strong,y,in code,3,0.0,
+autistic,strong,y,in code,4,0.25,
+braindead,strong,y,in code,7,0.86,
+clown,strong,y,in code,1,0.0,
+clowns,strong,y,in code,2,0.0,
+monkey,strong,y,in code,10,0.5,
+monkeys,strong,y,in code,2,1.0,
+kys,strong,y,in code,2,0.0,
+stfu,strong,y,in code,74,0.96,
+gtfo,strong,y,in code,5,0.2,
+fag,strong,y,in code,13,1.0,
+faggot,strong,y,in code,30,1.0,
+faggots,strong,y,in code,7,1.0,
+cunt,strong,y,in code,50,1.0,
+cunts,strong,y,in code,20,0.9,
+loser,mild,y,in code,8,0.75,
+losers,mild,y,in code,6,0.67,
+bot,mild,y,in code,80,0.41,
+bots,mild,y,in code,5,0.0,
+kid,mild,y,in code,54,0.65,
+kids,mild,y,in code,23,0.7,
+nob,mild,y,in code,24,0.92,
+nobs,mild,y,in code,1,1.0,
+nobo,mild,y,in code,1,1.0,
+nobos,mild,y,in code,0,,
+nubs,mild,y,in code,3,0.67,
+sucker,mild,y,in code,3,1.0,
+trashtalk,mild,y,in code,1,1.0,
+acc buyer,mild,y,in code,5,1.0,
+acc buyers,mild,y,in code,1,1.0,
+free mmr,mild,y,in code,24,0.04,
+cry more,mild,y,in code,6,0.17,
+easiest game,mild,y,in code,4,0.75,
+rage quit,mild,y,in code,18,0.89,
+ragequit,mild,y,in code,6,1.0,
+nice manner,mild,y,in code,1,0.0,
+nice manners,mild,y,in code,1,0.0,
+grammar nazi,mild,y,in code,0,,
+suck my,mild,y,in code,8,0.88,
+of my life,mild,y,in code,11,0.73,
+stupid,strong,y,CONDA,89,0.96,
+dumb,strong,y,CONDA,37,0.81,
+dumbass,strong,y,CONDA,4,0.5,
+tard,strong,y,CONDA,13,0.62,
+tards,strong,y,CONDA,11,0.64,
+useless,strong,y,CONDA,51,0.86,
+worst,strong,y,CONDA,37,0.78,
+scum,strong,y,CONDA,10,0.4,
+dogshit,strong,y,CONDA,7,1.0,
+cancer,strong,y,CONDA,26,0.58,
+autism,strong,y,CONDA,4,0.25,
+gay,strong,y,CONDA,58,0.91,
+gays,strong,y,CONDA,5,0.6,
+piece of shit,strong,y,CONDA,16,1.0,
+your mom,strong,y,CONDA,11,0.91,
+ur mom,strong,y,CONDA,7,0.86,
+son of,strong,y,CONDA,10,1.0,
+shut up,strong,y,CONDA,34,0.94,
+suck,mild,y,CONDA,76,0.96,
+sucks,mild,y,CONDA,25,0.96,
+noobest,mild,y,CONDA,8,1.0,
+izi,mild,y,CONDA,26,0.92,
+learn to play,mild,y,CONDA,0,,
+l2p,mild,y,CONDA,4,0.5,
+speak english,mild,y,CONDA,5,1.0,
+on purpose,mild,y,CONDA,15,0.73,
+ruining,mild,y,CONDA,13,0.69,
+easiest,mild,y,CONDA,13,0.69,
+fu,mild,y,CONDA,30,0.77,
+rape,strong,?,CONDA,23,1.0,used as 'we raped them' trash talk; offensive but often not at a player
+raped,strong,?,CONDA,13,1.0,used as 'we raped them' trash talk; offensive but often not at a player
+fat,mild,n,CONDA,26,0.04,high hostile rate but too general
+smack,mild,n,CONDA,10,0.2,high hostile rate but too general
+abuse,mild,n,CONDA,9,0.33,high hostile rate but too general
+dog,mild,n,CONDA,35,0.66,high hostile rate but too general
+little,mild,n,CONDA,25,0.6,high hostile rate but too general
+holy,mild,n,CONDA,22,0.64,high hostile rate but too general
+rage,mild,n,CONDA,38,0.61,high hostile rate but too general
+cyka,strong,?,manual,12,1.0,Russian swearing; better in profanity_patterns.txt
+blyat,strong,?,manual,2,1.0,Russian swearing; better in profanity_patterns.txt
+nahui,strong,?,manual,0,,Russian swearing; better in profanity_patterns.txt
+suka,strong,?,manual,3,0.33,Russian swearing; better in profanity_patterns.txt
+pidor,strong,?,manual,0,,Russian swearing; better in profanity_patterns.txt
+dead,mild,n,CONDA T tag,72,0.21,tagged T by CONDA but not an insult on its own
+hook,mild,n,CONDA T tag,47,0.15,tagged T by CONDA but not an insult on its own
+boom,mild,n,CONDA T tag,13,0.08,tagged T by CONDA but not an insult on its own
+bomb,mild,n,CONDA T tag,5,0.4,tagged T by CONDA but not an insult on its own
+enemy,mild,n,CONDA T tag,12,0.58,tagged T by CONDA but not an insult on its own
+black,mild,n,CONDA T tag,9,0.33,tagged T by CONDA but not an insult on its own
+beast,mild,n,CONDA T tag,6,0.33,tagged T by CONDA but not an insult on its own
+sexy,mild,n,CONDA T tag,8,0.0,tagged T by CONDA but not an insult on its own
+porn,mild,n,CONDA T tag,7,0.86,tagged T by CONDA but not an insult on its own
+pee,mild,n,CONDA T tag,5,0.0,tagged T by CONDA but not an insult on its own
+hole,mild,n,CONDA T tag,10,0.5,tagged T by CONDA but not an insult on its own
+balls,mild,n,CONDA T tag,4,0.25,tagged T by CONDA but not an insult on its own
+penis,mild,n,CONDA T tag,4,1.0,tagged T by CONDA but not an insult on its own
+dildo,mild,n,CONDA T tag,5,0.0,tagged T by CONDA but not an insult on its own
+cum,mild,n,CONDA T tag,12,0.5,tagged T by CONDA but not an insult on its own
+pud,mild,n,CONDA T tag,5,0.0,tagged T by CONDA but not an insult on its own

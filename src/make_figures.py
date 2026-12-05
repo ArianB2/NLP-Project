@@ -28,10 +28,13 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 13,
 
 results = pd.read_csv(RESULTS_DIR / "results_table.csv")
 slices = pd.read_csv(RESULTS_DIR / "profanity_slices.csv")
+# the ablations stay in the tables, the slide figures show the full systems only
+results = results[~results["system"].str.startswith("Ablation")]
+slices = slices[~slices["system"].str.startswith("Ablation")]
 gold = results[results["test_set"] == "gold"].reset_index(drop=True)
 gold_slices = slices[slices["test_set"] == "gold"]
 systems = list(gold["system"])
-short = [s.replace(" (", "\n(").replace("DistilBERT", "DistilBERT") for s in systems]
+short = [s.replace(" (", "\n(").replace("Target-aware LR", "Target-aware\nLR") for s in systems]
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -43,14 +46,14 @@ def clean_axes(ax):
 
 # 1. precision / recall / F1 per model
 x = np.arange(len(systems))
-fig, ax = plt.subplots(figsize=(8, 3.6))
+fig, ax = plt.subplots(figsize=(11, 3.8))
 for i, (metric, color) in enumerate([("precision", "#C9CDD3"), ("recall", GRAY), ("f1", ACCENT)]):
     vals = gold[metric]
     bars = ax.bar(x + (i - 1) * 0.27, vals, 0.27, color=color, label=metric.capitalize() if metric != "f1" else "F1")
     for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", fontsize=12)
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", fontsize=10)
 ax.set_xticks(x)
-ax.set_xticklabels(short, fontsize=12)
+ax.set_xticklabels(short, fontsize=11)
 ax.set_ylim(0, 1.15)
 clean_axes(ax)
 ax.legend(frameon=False, ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0))
@@ -59,14 +62,14 @@ fig.savefig(FIG_DIR / "fig_main_results.png", dpi=200)
 plt.close(fig)
 
 # 2. recall with vs without profanity
-fig, ax = plt.subplots(figsize=(8, 3.6))
+fig, ax = plt.subplots(figsize=(10, 3.6))
 for i, (sl, color) in enumerate([("with profanity", ACCENT), ("no profanity", GRAY)]):
     vals = [gold_slices[(gold_slices.system == s) & (gold_slices.slice == sl)]["recall"].iloc[0] for s in systems]
     bars = ax.bar(x + (i - 0.5) * 0.36, vals, 0.36, color=color, label=sl)
     for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", fontsize=12)
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", fontsize=10)
 ax.set_xticks(x)
-ax.set_xticklabels(short, fontsize=12)
+ax.set_xticklabels(short, fontsize=11)
 ax.set_ylim(0, 1.15)
 clean_axes(ax)
 ax.legend(frameon=False, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0))
@@ -77,7 +80,7 @@ plt.close(fig)
 # 3. share of harmless profanity that each model flags (lower is better)
 flagged = gold["fp_on_benign_profanity"].str.split("/", expand=True).astype(int)
 pct = flagged[0] / flagged[1] * 100
-fig, ax = plt.subplots(figsize=(8, 3.4))
+fig, ax = plt.subplots(figsize=(10, 3.4))
 colors = [ACCENT if v == pct.max() else GRAY for v in pct]
 bars = ax.bar(x, pct, 0.55, color=colors)
 for b, v, a, n in zip(bars, pct, flagged[0], flagged[1]):
