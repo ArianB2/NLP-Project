@@ -26,6 +26,9 @@
 #
 # Run: python src/target_aware.py      (~2 min: BART + DistilBERT on ~4,100 messages)
 #      then python src/evaluate.py
+#
+# TargetAwareScorer (bottom of this file) scores one message at a time with the
+# learned weights; the demo (app.py) uses it.
 
 import itertools
 import json
@@ -36,8 +39,10 @@ import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import cross_val_predict
 
-from common import LABELS_DIR, MODELS_DIR, PRED_DIR, RESULTS_DIR, ROOT, hostile_metrics, load_processed
-from target_heuristics import guess_target, has_person_insult, insult_counts
+from common import (LABELS_DIR, MODELS_DIR, PRED_DIR, RESULTS_DIR, ROOT, has_profanity,
+                    hostile_metrics, load_processed)
+from target_heuristics import (DESCRIBERS, HOSTILE_WORDS, find_cues, grams, guess_target,
+                               has_person_insult, insult_counts, me_as_object)
 from train_distilbert import load_model, predict_scores
 
 sys.path.insert(0, str(ROOT / "Bart-mnli"))
@@ -59,13 +64,18 @@ ABLATIONS = {
 }
 
 
-def build_features(rows):
+def load_models():
+    return {"distil": load_model(MODELS_DIR / "distilbert_msg"), "bart": BartTargets(TRAINED_DIR)}
+
+
+def build_features(rows, models=None):
     # one row per message: DistilBERT score, target, profanity, insult counts
+    models = models or load_models()
     texts = rows["text"].fillna("").tolist()
     out = rows[["id", "split", "has_profanity"]].copy().reset_index(drop=True)
-    tok, model = load_model(MODELS_DIR / "distilbert_msg")
+    tok, model = models["distil"]
     out["distil"] = predict_scores(tok, model, texts, [""] * len(texts), False)
-    bart = BartTargets(TRAINED_DIR).target_probs(texts, "trained")
+    bart = models["bart"].target_probs(texts, "trained")
     out[["p_player", "p_game", "p_none"]] = bart.values
     out["rule"] = [guess_target(t) for t in texts]
     bart_target = bart.idxmax(axis=1).str.replace("p_", "", regex=False).values
@@ -116,6 +126,59 @@ def tune(f, y, fixed):
         if best is None or key > best[0]:
             best = (key, p)
     return best[1], best[0][0]
+
+
+LR_KEYS = ["distil_logit", "target_player", "target_game", "profanity", "profanity_not_player",
+           "strong_at_player", "mild_at_player", "person_insult"]
+
+
+class TargetAwareScorer:
+    """Score one message with the learned target-aware weights (the demo uses this)."""
+
+    def __init__(self):
+        lr = json.loads(PARAMS_JSON.read_text())["target_aware_lr"]
+        self.weights = np.array([lr[k] for k in LR_KEYS])
+        self.intercept = lr["intercept"]
+        self.models = load_models()
+
+    def score(self, text):
+        rows = pd.DataFrame({"id": [0], "split": ["demo"], "text": [text],
+                             "has_profanity": [int(has_profanity(text))]})
+        f = build_features(rows, self.models)
+        z = float(lr_features(f)[0] @ self.weights + self.intercept)
+        r = f.iloc[0]
+        return {
+            "score": 1 / (1 + np.exp(-z)),
+            "target": r["target"],
+            "target_from": "rules" if r["rule"] != "none" else "BART",
+            "target_probs": {t: float(r[f"p_{t}"]) for t in ("player", "game", "none")},
+            "distil": float(r["distil"]),
+            "profanity": bool(r["has_profanity"]),
+            "reasons": self.reasons(text, r),
+        }
+
+    @staticmethod
+    def reasons(text, r):
+        out = []
+        if r["rule"] != "none":
+            cues = (find_cues(text, "player") or find_cues(text, "game")
+                    or (["'me' after a verb"] if me_as_object(text) else find_cues(text, "self")))
+            what = f"cue words: {', '.join(cues[:3])}" if cues else "only swearing / exclamations"
+            out.append(f"target **{r['target']}** from the rules ({what})")
+        else:
+            p = r[f"p_{r['target']}"]
+            out.append(f"no cue words, so BART decided: target **{r['target']}** ({p:.0%})")
+        words = sorted(grams(text) & HOSTILE_WORDS)
+        person = [w for w in words if w not in DESCRIBERS]
+        if r["has_profanity"] and r["target"] != "player" and not person:
+            out.append("swearing, but not aimed at a player: score pushed **down**")
+        elif r["has_profanity"] and r["target"] == "player":
+            out.append("swearing aimed at a player")
+        if words and r["target"] == "player":
+            out.append(f"insult / taunt words aimed at a player: {', '.join(words[:4])}: score pushed **up**")
+        elif person:
+            out.append(f"insult only a person can be called: {', '.join(person[:4])}")
+        return out
 
 
 if __name__ == "__main__":

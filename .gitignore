@@ -13,3 +13,5 @@ data/processed/
 .DS_Store
 
 distilbert_models.zip
+# demo voice recordings (personal, large)
+data/demo_runs/audio/

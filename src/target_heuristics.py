@@ -6,11 +6,11 @@
 #      sup), a group word (team, guys), an insult (noob, idiot), swearing aimed
 #      at a person (bitch, fucker), a nationality (russian), a taunt phrase
 #      (acc buyer, free mmr), or a word only said to players (ez, gj)
-#   2. player: "me" after a verb someone else does to the speaker, with no
-#      i/im/my ("kill me", "1v1 me", "dont hate me"). Not "fuck me", "thats me"
-#   3. game:   lag, server, valve, "this game" always; map words (rosh, creeps,
+#   2. game:   lag, server, valve, "this game" always; map words (rosh, creeps,
 #      towers, courier) only next to a complaint word ("fucking tree"), since
 #      on their own they are just strategy talk ("why rosh?")
+#   3. player: "me" after a verb someone else does to the speaker, with no
+#      i/im/my ("kill me", "1v1 me", "dont hate me"). Not "fuck me", "thats me"
 #   4. self:   i / im / my / me, "my bad", or a message that is only swearing
 #      and exclamations ("wtf", "FUCKING HELL") - the speaker venting
 #   5. none
@@ -211,10 +211,13 @@ def insult_counts(text):
 
 
 def guess_target(text):
-    if find_cues(text, "player") or me_as_object(text):
+    if find_cues(text, "player"):
         return "player"
+    # game before "me after a verb": "this lag is killing me" is about the game
     if game_target(text):
         return "game"
+    if me_as_object(text):
+        return "player"
     if find_cues(text, "self") or only_venting(text):
         return "self"
     return "none"

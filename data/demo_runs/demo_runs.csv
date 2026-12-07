@@ -1,0 +1,4 @@
+run_id,time,source,message,history,audio_file,classifier_on,has_profanity,toxicbert_toxic,toxicbert_insult_threat,distilbert_msg,distilbert_ctx,ours_score,ours_hostile,ours_target,ours_target_from,p_player,p_game,p_none,label_hostile,label_target,notes
+20261204-233401-506558,2026-12-04T23:34:01,typed,NOOOOB,,,0,0,0.682,0.3833,0.9851,0.967,0.9703,1,player,rules,0.0015,0.0,0.9985,,,
+20261204-233424-777619,2026-12-04T23:34:24,typed,this stupid tree,,,1,0,0.991,0.6614,0.9882,0.95,0.3109,0,game,rules,0.159,0.8119,0.0292,,,
+20261204-233448-727683,2026-12-04T23:34:48,typed,bro who is this mid player on our team,My computer is lagging,,1,0,0.0074,0.0004,0.0316,0.0578,0.2923,0,player,rules,0.9999,0.0,0.0001,,,

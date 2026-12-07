@@ -167,3 +167,30 @@ class OpenAITranscriptionSession:
         if self._socket is not None:
             await self._socket.close()
             self._socket = None
+
+
+# ---- one-shot transcription of a recorded clip (used by the Gradio demo) ----
+TRANSCRIBE_MODELS = ["gpt-transcribe", "whisper-1"]   # first that works is used
+# a hint so game slang comes out spelled the way players type it
+GAME_PROMPT = ("Dota 2 voice chat. Words players use: gg, wp, ez, noob, mid, carry, "
+               "support, rosh, gank, feed, ward, ult, lag, Valve, uninstall, report.")
+
+
+def transcribe_file(path: str) -> str:
+    """Send one recorded audio file to OpenAI and return the text."""
+    from openai import OpenAI
+
+    load_dotenv(Path(__file__).with_name(".env"))
+    if not os.getenv("OPENAI_API_KEY", "").strip():
+        raise ValueError("Set a nonempty OPENAI_API_KEY in .env to use the microphone.")
+    client = OpenAI()
+    error = None
+    for model in TRANSCRIBE_MODELS:
+        try:
+            with open(path, "rb") as audio:
+                result = client.audio.transcriptions.create(
+                    model=model, file=audio, prompt=GAME_PROMPT)
+            return result.text.strip()
+        except Exception as exc:  # try the next model
+            error = exc
+    raise RuntimeError(f"Transcription failed: {error}")
