@@ -63,7 +63,7 @@ Models 1, 3 and 4 are trained on CONDA's labels (E and I = 1, A and O = 0). Our 
 | `notebooks/run_pipeline_colab.ipynb` | runs everything on Colab |
 | `LABELING_GUIDELINES.md` | our labeling rules |
 
-The mic / speech-to-text files and the BART experiments are from earlier work and aren't part of this pipeline.
+`openai_service.py` turns the demo's microphone recordings into text with OpenAI speech-to-text (needs `OPENAI_API_KEY` in `.env`).
 
 ## How to run
 
