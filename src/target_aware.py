@@ -214,8 +214,7 @@ if __name__ == "__main__":
                       "pred": (score >= p["thr"]).astype(int)}).to_csv(
             PRED_DIR / f"{name}.csv", index=False)
 
-    # learned version: logistic regression on the same features, fitted on the
-    # tuning sheet. Its tuning score is 5-fold cross-validated (honest).
+   
     lr = LogisticRegression(C=1.0, max_iter=1000)
     cv = cross_val_predict(lr, lr_features(tun), y, cv=5, method="predict_proba")[:, 1]
     m = hostile_metrics(y, (cv >= 0.5).astype(int))
