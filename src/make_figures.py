@@ -143,3 +143,25 @@ if len(pair) == 2:
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig_context.png", dpi=200)
     plt.close(fig)
+
+# 7. what each added piece does to F1 (ablations included)
+steps = [("DistilBERT (message)", "DistilBERT\n(message)"), ("DistilBERT (context)", "+ 3 earlier\nlines"),
+         ("Ablation: insults only", "+ insult\nwords"), ("Ablation: target only", "+ target"),
+         ("Target-aware LR (ours)", "+ target\n+ insults (LR)")]
+allgold = pd.read_csv(RESULTS_DIR / "results_table.csv")
+allgold = allgold[allgold["test_set"] == "gold"].set_index("system")
+if all(s in allgold.index for s, _ in steps):
+    vals = [allgold.loc[s, "f1"] for s, _ in steps]
+    fig, ax = plt.subplots(figsize=(7, 3.6))
+    colors = [GRAY, GRAY, GRAY, ACCENT, ACCENT]
+    bars = ax.bar(range(len(steps)), vals, 0.6, color=colors)
+    for b, v in zip(bars, vals):
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", fontsize=12)
+    ax.axhline(vals[0], color=DARK, lw=0.8, ls="--")
+    ax.set_xticks(range(len(steps)))
+    ax.set_xticklabels([l for _, l in steps], fontsize=11)
+    ax.set_ylim(0, 1.0)
+    clean_axes(ax)
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig_ablation.png", dpi=200)
+    plt.close(fig)
